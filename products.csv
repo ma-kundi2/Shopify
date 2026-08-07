@@ -1,0 +1,5 @@
+# Shopify import CSV (sample)
+
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Requires Shipping,Variant Taxable,Image Src
+awesome-tshirt,Awesome T-Shirt,"<strong>Comfortable cotton tee.</strong><br/>High quality print.",MyBrand,Clothing,"tshirt,apparel",TRUE,Size,S,AT-S-001,200,shopify,50,deny,manual,29.99,TRUE,TRUE,https://via.placeholder.com/800x800.png?text=Awesome+T-Shirt+S
+awesome-tshirt,Awesome T-Shirt,"<strong>Comfortable cotton tee.</strong><br/>High quality print.",MyBrand,Clothing,"tshirt,apparel",TRUE,Size,M,AT-M-001,210,shopify,40,deny,manual,29.99,TRUE,TRUE,https://via.placeholder.com/800x800.png?text=Awesome+T-Shirt+M

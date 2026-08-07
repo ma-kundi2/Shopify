@@ -1,0 +1,22 @@
+[
+  {
+    "id": "prod_001",
+    "title": "Awesome T-Shirt",
+    "description": "Comfortable cotton tee with premium print.",
+    "price_cents": 2999,
+    "currency": "usd",
+    "image": "https://via.placeholder.com/800x800.png?text=Awesome+T-Shirt",
+    "sku": "AT-001",
+    "inventory": 100
+  },
+  {
+    "id": "prod_002",
+    "title": "Coffee Mug",
+    "description": "Ceramic mug, 11oz.",
+    "price_cents": 1299,
+    "currency": "usd",
+    "image": "https://via.placeholder.com/800x800.png?text=Coffee+Mug",
+    "sku": "CM-001",
+    "inventory": 50
+  }
+]
