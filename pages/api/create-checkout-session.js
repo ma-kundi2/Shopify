@@ -1,5 +1,5 @@
+import prisma from '../../lib/prisma';
 import Stripe from 'stripe';
-import products from '../../lib/products.json';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end('Method Not Allowed');
   try {
     const { productId } = req.body;
-    const product = products.find(p => p.id === productId);
+    const product = await prisma.product.findUnique({ where: { id: productId } });
     if (!product) return res.status(400).json({ error: 'Product not found' });
 
     const session = await stripe.checkout.sessions.create({
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
           product_data: {
             name: product.title,
             description: product.description,
-            images: [product.image]
+            images: product.image ? [product.image] : []
           },
           unit_amount: product.price_cents
         },
