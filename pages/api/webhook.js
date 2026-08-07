@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { buffer } from 'micro';
+import prisma from '../../lib/prisma';
 
 export const config = {
   api: {
@@ -25,8 +26,19 @@ export default async function handler(req, res) {
 
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object;
-    // TODO: create order in DB or send confirmation email
-    console.log('Payment succeeded for session:', session.id);
+    try {
+      // Record order in the database
+      await prisma.order.create({ data: {
+        sessionId: session.id,
+        total_cents: session.amount_total || 0,
+        currency: session.currency || 'usd',
+        customerEmail: session.customer_details ? session.customer_details.email : null,
+        status: 'paid'
+      }});
+      console.log('Order recorded for session', session.id);
+    } catch (dbErr) {
+      console.error('Failed to record order:', dbErr);
+    }
   }
 
   res.json({ received: true });
