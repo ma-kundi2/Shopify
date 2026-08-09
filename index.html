@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shoes Store</title>
+  <meta name="description" content="Simple landing page for Shoes Store" />
+  <style>
+    :root{--accent:#e63946;--bg:#f8f9fa;--text:#1f2937;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial}
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;background:linear-gradient(135deg,#ffb4a2,#e63946);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:16px;color:var(--text);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;margin:48px 0}
+    .hero h1{font-size:2.25rem;margin:0 0 12px}
+    .hero p{margin:0 0 20px;color:#555}
+    .cta{background:var(--accent);color:white;padding:12px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .card{background:white;border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(31,41,55,0.06)}
+    .product{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+    .product img{width:120px;height:120px;object-fit:cover;border-radius:8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+    footer{margin:48px 0 24px;color:#666}
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.brand .logo{width:40px;height:40px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <div style="font-weight:700">Shoes Store</div>
+          <div style="font-size:12px;color:#666">Quality footwear</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Comfort. Style. Built to last.</h1>
+        <p>Explore our curated selection of shoes designed for everyday wear and performance. Responsibly sourced materials and excellent craftsmanship.</p>
+        <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+
+        <div class="grid" style="margin-top:28px">
+          <div class="card product">
+            <img src="https://via.placeholder.com/240x240?text=Runner+1" alt="Runner 1" />
+            <div>
+              <div style="font-weight:700">SkyRunner 200</div>
+              <div style="color:#666;font-size:14px;margin:6px 0">Lightweight running shoe with breathable mesh.</div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="cta" onclick="buy('SkyRunner 200',49.99)">Buy — $49.99</button>
+                <button onclick="addToCart('SkyRunner 200')">Add to cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card product">
+            <img src="https://via.placeholder.com/240x240?text=Casual+2" alt="Casual 2" />
+            <div>
+              <div style="font-weight:700">Everyday Classic</div>
+              <div style="color:#666;font-size:14px;margin:6px 0">A timeless silhouette for daily comfort.</div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="cta" onclick="buy('Everyday Classic',59.99)">Buy — $59.99</button>
+                <button onclick="addToCart('Everyday Classic')">Add to cart</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="text-align:center">
+          <img src="https://via.placeholder.com/360x360?text=Hero+Shoe" alt="Hero shoe" style="width:100%;height:auto;border-radius:8px;margin-bottom:12px;" />
+          <div style="font-weight:700;font-size:18px">Featured: TrailBlaze Pro</div>
+          <div style="color:#666;margin:8px 0">Durable outsole, grippy tread, all-terrain comfort.</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+            <button class="cta" onclick="buy('TrailBlaze Pro',79.99)">Buy Now — $79.99</button>
+            <a href="#contact" style="align-self:center;color:var(--accent);text-decoration:none">Ask a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 style="margin:0 0 12px">Products</h2>
+      <p style="margin:0 0 18px;color:#666">Hand-picked models with comfort-first design.</p>
+      <div class="grid">
+        <!-- Repeatable product card -->
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://via.placeholder.com/160?text=Sport" alt="Sport" style="width:96px;height:96px;border-radius:8px;object-fit:cover" />
+            <div>
+              <div style="font-weight:700">Sprint-X</div>
+              <div style="color:#666;font-size:13px;margin-top:6px">Responsive cushioning for fast-paced runs.</div>
+              <div style="margin-top:8px"><button class="cta" onclick="buy('Sprint-X',69.99)">Buy $69.99</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://via.placeholder.com/160?text=Casual" alt="Casual" style="width:96px;height:96px;border-radius:8px;object-fit:cover" />
+            <div>
+              <div style="font-weight:700">Weekender</div>
+              <div style="color:#666;font-size:13px;margin-top:6px">Comfortable slip-ons for everyday wear.</div>
+              <div style="margin-top:8px"><button class="cta" onclick="buy('Weekender',44.99)">Buy $44.99</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://via.placeholder.com/160?text=Trail" alt="Trail" style="width:96px;height:96px;border-radius:8px;object-fit:cover" />
+            <div>
+              <div style="font-weight:700">TrailBlaze Pro</div>
+              <div style="color:#666;font-size:13px;margin-top:6px">Built for the outdoors with a rock-guard sole.</div>
+              <div style="margin-top:8px"><button class="cta" onclick="buy('TrailBlaze Pro',79.99)">Buy $79.99</button></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:40px">
+      <h2>About Us</h2>
+      <p style="color:#666">Shoes Store is a small brand focused on value and durability. Replace these paragraphs with your own brand story and policies.</p>
+    </section>
+
+    <section id="contact" style="margin-top:24px">
+      <h2>Contact</h2>
+      <p style="color:#666">Questions? Email us at <a href="mailto:hello@shoestore.example">hello@shoestore.example</a></p>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <span id="year"></span> Shoes Store</div>
+        <div style="color:#999">Built with ❤️ — Replace this with real links</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function buy(name, price){
+      // Replace with real checkout integration (Shopify, Stripe, etc.)
+      const confirmed = confirm(`Buy "${name}" for $${price}\n\nThis demo button does not complete payments. Replace with your checkout.`);
+      if(confirmed){
+        alert('Thanks for your order! (demo)');
+      }
+    }
+    function addToCart(name){
+      alert(name + ' added to cart (demo)');
+    }
+  </script>
+</body>
+</html>
